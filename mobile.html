@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 원데이 자동화 세미나 — 흩어진 업무 정보를 나만의 AI 시스템으로</title>
+<meta name="description" content="옵시디언·클로드로 업무 지식·고객/거래처 DB를 구축하고, 회의·상담 녹음 자동 정리부터 맞춤 문서 생성, 대상별 메일·메시지 발송까지 자동화하는 하루 실습 세미나.">
+<meta property="og:title" content="AI 원데이 자동화 세미나">
+<meta property="og:description" content="하루 8시간 실습으로 흩어진 업무 정보를 나만의 AI 업무 시스템으로. 직장인·관리자 대상. 2026.7.11(토).">
+<meta property="og:type" content="website">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--nv950:#070f20;--g5:#c9a24b;--g4:#e7c878;--g3:#f3dca0}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;background:#070f20;color:#0f172a;overflow-x:hidden;font-size:16px;word-break:keep-all;overflow-wrap:break-word}
+a{text-decoration:none}
+
+/* 공통 */
+.sec{padding:56px 20px}
+.eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:600;text-transform:uppercase;color:var(--g4)}
+.gold{color:#e7c878}
+.rv{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* 헤더 */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:75;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;transition:background .3s}
+.hdr.scrolled{background:rgba(7,15,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.hdr-logo{font-size:11px;letter-spacing:3px;color:#dbe4f0;font-weight:500}
+.cta{display:inline-block;background:linear-gradient(120deg,#c9a24b,#e7c878);color:#070f20;font-weight:700;border-radius:999px;cursor:pointer;font-family:inherit;font-size:13px;padding:10px 20px}
+
+/* 진행바 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#c9a24b,#f3dca0);z-index:80}
+.nojs #progress{display:none}
+
+/* 히어로 */
+#hero{min-height:100vh;display:flex;align-items:center;background:#070f20;position:relative;overflow:hidden;padding-top:80px;padding-bottom:60px}
+.hero-blob1{position:absolute;width:300px;height:300px;border-radius:50%;background:#c9a24b;opacity:.3;filter:blur(70px);top:-60px;left:-60px;pointer-events:none}
+.hero-blob2{position:absolute;width:260px;height:260px;border-radius:50%;background:#1d4e89;opacity:.4;filter:blur(70px);bottom:-40px;right:-40px;pointer-events:none}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:0 20px}
+.hero-tag{font-size:11px;letter-spacing:2px;color:var(--g4);font-weight:600;line-height:1.6;margin-bottom:20px}
+.hero-title{font-size:36px;font-weight:900;color:#fff;line-height:1.25;margin-bottom:20px}
+.hero-sub{font-size:15px;color:#c3cfe0;line-height:1.8;margin-bottom:32px}
+.hero-btns{display:flex;flex-direction:column;gap:12px;align-items:center}
+.btn-primary{display:block;width:100%;max-width:320px;background:linear-gradient(120deg,#c9a24b,#e7c878);color:#070f20;font-weight:700;border-radius:999px;font-family:inherit;font-size:17px;padding:18px 28px;text-align:center;cursor:pointer}
+.btn-ghost{display:block;width:100%;max-width:320px;color:#dbe4f0;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:15px;padding:15px 28px;text-align:center}
+
+/* 스탯 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:400px;margin-left:auto;margin-right:auto}
+.stat-item{text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px 8px}
+.stat-num{font-size:36px;font-weight:900;color:#e7c878;line-height:1}
+.stat-label{font-size:12px;color:#dbe4f0;font-weight:700;margin-top:4px}
+.stat-sub{font-size:10px;color:#7e8ca0;margin-top:2px}
+
+/* 파트 프리뷰 카드 */
+.part-cards{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.part-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.part-card-num{font-size:28px;font-weight:900;color:#e7c878;flex-shrink:0;width:36px}
+.part-card-title{font-size:14px;font-weight:700;color:#fff}
+.part-card-sub{font-size:12px;color:#9fb0c6;margin-top:3px}
+
+/* 페인포인트 */
+#pain{background:#fff}
+#pain .eyebrow{color:var(--g5)}
+#pain h2{font-size:28px;font-weight:900;color:#070f20;line-height:1.3;margin-top:12px;margin-bottom:28px}
+.pain-items{display:flex;flex-direction:column;gap:14px}
+.pain-item{display:flex;gap:16px;align-items:flex-start;background:#f8fafc;border:1px solid #eef2f7;border-radius:16px;padding:20px}
+.pain-num{font-size:32px;font-weight:900;color:#e7c878;flex-shrink:0;line-height:1}
+.pain-item h3{font-size:16px;font-weight:700;color:#070f20;margin-bottom:6px;line-height:1.4}
+.pain-item p{font-size:14px;color:#475569;line-height:1.7}
+.pain-closing{margin-top:28px;font-size:22px;font-weight:900;color:#070f20;line-height:1.4}
+
+/* 3파트 */
+#parts{background:#070f20;overflow:hidden;position:relative}
+#parts .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+#parts h2{font-size:26px;font-weight:900;color:#fff;line-height:1.3;margin-top:12px}
+#parts .sub{font-size:14px;color:#9fb0c6;margin-top:10px;line-height:1.7;margin-bottom:28px}
+.part-block{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px 20px;margin-bottom:14px}
+.part-step{font-size:42px;font-weight:900;color:#e7c878;line-height:1}
+.part-slot{font-size:11px;letter-spacing:1px;color:#7e8ca0;font-weight:500;margin:6px 0}
+.part-block h3{font-size:18px;font-weight:700;color:#fff;line-height:1.35;margin-bottom:10px}
+.part-block p{font-size:14px;color:#9fb0c6;line-height:1.7;margin-bottom:14px}
+.part-points{list-style:none;display:flex;flex-direction:column;gap:8px}
+.part-points li{font-size:13px;color:#dbe4f0;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.part-points li::before{content:"✓";color:#e7c878;font-weight:700;flex-shrink:0}
+
+/* 타임라인 */
+#cur{background:#fff}
+#cur .eyebrow{color:var(--g5)}
+#cur h2{font-size:26px;font-weight:900;color:#070f20;line-height:1.3;margin-top:12px;margin-bottom:28px}
+.tl{position:relative;padding-left:48px}
+.tl-track{position:absolute;left:14px;top:6px;bottom:6px;width:3px;background:rgba(201,162,75,.2);border-radius:3px}
+.tl-fill{position:absolute;left:14px;top:6px;width:3px;background:linear-gradient(#c9a24b,#f3dca0);border-radius:3px}
+.js .tl-fill{height:0}
+.tl-item{position:relative;margin-bottom:28px}
+.tl-dot{position:absolute;left:-41px;top:3px;width:20px;height:20px;border-radius:50%;background:#cbd5e1;border:3px solid #fff;transition:background .4s}
+.js .tl-item.on .tl-dot{background:#c9a24b}
+.tl-time{font-size:20px;font-weight:900;color:#c9a24b;line-height:1}
+.tl-title{font-size:16px;font-weight:700;color:#070f20;margin-top:4px;line-height:1.35}
+.tl-detail{font-size:13px;color:#475569;margin-top:4px;line-height:1.6}
+
+/* 차별점 */
+#diff{background:#070f20;position:relative;overflow:hidden}
+#diff h2{font-size:26px;font-weight:900;color:#fff;line-height:1.3;margin-top:12px;margin-bottom:24px}
+.diff-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px 20px;margin-bottom:14px}
+.diff-card h3{font-size:17px;font-weight:700;color:#e7c878;margin-bottom:8px;line-height:1.35}
+.diff-card p{font-size:14px;color:#9fb0c6;line-height:1.7}
+
+/* FAQ */
+#faq{background:#fff}
+#faq .eyebrow{color:var(--g5)}
+#faq h2{font-size:26px;font-weight:900;color:#070f20;margin-top:12px;margin-bottom:24px}
+details{border-bottom:1px solid #e2e8f0;padding:18px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:15px;font-weight:600;color:#070f20;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+.plus{color:#c9a24b;font-size:22px;flex-shrink:0;line-height:1;transition:transform .3s;margin-top:2px}
+details[open] .plus{transform:rotate(135deg)}
+details p{font-size:14px;color:#475569;line-height:1.8;margin-top:12px;padding-right:8px}
+
+/* 신청 */
+#apply{background:#070f20;position:relative;overflow:hidden}
+#apply h2{font-size:28px;font-weight:900;color:#fff;line-height:1.3;margin-top:12px;margin-bottom:28px}
+.apply-rows{margin-bottom:24px}
+.apply-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.apply-row:last-child{border-bottom:none}
+.apply-k{font-size:14px;color:#e7c878;font-weight:600;flex-shrink:0}
+.apply-v{font-size:14px;color:#dbe4f0;font-weight:500;text-align:right;line-height:1.5}
+
+/* 절차 안내 */
+.proc-box{background:rgba(255,255,255,.06);border:1px solid rgba(201,162,75,.3);border-radius:16px;padding:20px;margin-bottom:20px}
+.proc-title{font-size:14px;font-weight:700;color:#f3dca0;margin-bottom:12px}
+.proc-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.proc-list li{font-size:14px;color:#b0c4d8;line-height:1.6;display:flex;gap:8px}
+.proc-list li span{color:#e7c878;font-weight:700;flex-shrink:0}
+
+/* Jotform */
+.jf-wrap{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.4)}
+iframe.jf{width:100%;border:0;display:block}
+.jf-fallback{margin-top:12px;font-size:12px;color:#8ea0b8;text-align:center}
+.jf-fallback a{color:#e7c878;text-decoration:underline}
+
+/* 푸터 */
+footer{background:#070f20;border-top:1px solid rgba(255,255,255,.06);text-align:center;padding:20px;color:#64748b;font-size:12px}
+
+/* 맨위로 */
+#topbtn{position:fixed;right:16px;bottom:20px;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(120deg,#c9a24b,#e7c878);color:#070f20;font-size:18px;font-weight:700;z-index:70;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#topbtn.show{opacity:1;transform:none}
+.nojs #topbtn{display:none}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="topbtn" aria-label="맨 위로">↑</button>
+
+<header class="hdr" id="hdr">
+  <span class="hdr-logo">ONE-DAY SEMINAR</span>
+  <a href="#apply" class="cta">사전 신청</a>
+</header>
+
+<!-- 히어로 -->
+<section id="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-inner" style="width:100%">
+    <p class="hero-tag rv">AI 활용이 본격적으로 필요한<br>직장인·관리자를 위한 원데이 자동화 세미나</p>
+    <h1 class="hero-title rv">흩어진 업무 정보를,<br>하루 만에<br><span class="gold">AI 업무 시스템</span>으로.</h1>
+    <p class="hero-sub rv">옵시디언·클로드로 업무 DB를 구축하고,<br>회의 녹음 자동 정리부터 문서·메시지 발송까지<br>하루 8시간 실습으로 직접 만듭니다.</p>
+    <div class="hero-btns rv">
+      <a href="#apply" class="btn-primary">세미나 신청하기</a>
+      <a href="#cur" class="btn-ghost">커리큘럼 보기 ↓</a>
+    </div>
+    <div class="stats rv">
+      <div class="stat-item"><div class="stat-num cnt" data-t="8">8</div><div class="stat-label">시간</div><div class="stat-sub">몰입 실습</div></div>
+      <div class="stat-item"><div class="stat-num cnt" data-t="3">3</div><div class="stat-label">파트</div><div class="stat-sub">순환 설계</div></div>
+      <div class="stat-item"><div class="stat-num cnt" data-t="3">3</div><div class="stat-label">결과물</div><div class="stat-sub">노트북에</div></div>
+    </div>
+    <div class="part-cards rv" style="margin-top:20px;max-width:400px;margin-left:auto;margin-right:auto">
+      <div class="part-card"><span class="part-card-num">01</span><div><div class="part-card-title">업무 DB 구축</div><div class="part-card-sub">검색 한 번에 업무 맥락</div></div></div>
+      <div class="part-card"><span class="part-card-num">02</span><div><div class="part-card-title">회의 녹음 자동 정리</div><div class="part-card-sub">녹음 → 텍스트 → DB 자동 등록</div></div></div>
+      <div class="part-card"><span class="part-card-num">03</span><div><div class="part-card-title">문서·메시지 자동화</div><div class="part-card-sub">맞춤 문서 생성 + 발송까지</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 페인포인트 -->
+<section class="sec" id="pain">
+  <p class="eyebrow rv">이런 하루, 익숙하지 않으세요?</p>
+  <h2 class="rv">일이 아니라 '정리'에<br>하루를 다 쓰고 있다면</h2>
+  <div class="pain-items">
+    <div class="pain-item rv"><span class="pain-num">01</span><div><h3>업무 정보가 사방에 흩어져 있다</h3><p>엑셀, 메일, 메신저, 드라이브… 자료 하나 찾으려면 여러 곳을 뒤져야 합니다.</p></div></div>
+    <div class="pain-item rv"><span class="pain-num">02</span><div><h3>회의·업무 내용이 기억에만 남는다</h3><p>정리해 공유·기록하려면 별도 시간이 들고, 그 시간은 늘 부족합니다.</p></div></div>
+    <div class="pain-item rv"><span class="pain-num">03</span><div><h3>반복 문서·메일 작성에 하루가 끝난다</h3><p>대상별 보고·안내 메일, 반복되는 문서 작성에 하루가 끝납니다.</p></div></div>
+  </div>
+  <p class="pain-closing rv">이 세 가지를, <span class="gold">하루 만에 자동화</span>합니다.</p>
+</section>
+
+<!-- 3파트 -->
+<section class="sec" id="parts" style="position:relative">
+  <div class="blob" style="width:280px;height:280px;background:#c9a24b;opacity:.12;top:-60px;right:-60px"></div>
+  <p class="eyebrow rv">하루의 3단계</p>
+  <h2 class="rv">강의가 아니라,<br>결과물을 가져가는 하루</h2>
+  <p class="sub rv">세 가지 결과물을 직접 만들어 노트북에 담아 갑니다.<br>앞에서 만든 것을 뒤에서 그대로 이어 씁니다.</p>
+  <div class="rv">
+    <div class="part-block">
+      <div class="part-step">01</div>
+      <div class="part-slot">PART 1 · 오전</div>
+      <h3>옵시디언+클로드로<br>'나만의 업무 DB' 만들기</h3>
+      <p>프롬프트·프로젝트·스킬·인스트럭션 세팅을 직접 다루면서, 키워드 한 번에 필요한 업무 맥락이 나오는 DB를 구축합니다.</p>
+      <ul class="part-points"><li>업무 지식 DB: 자료·규정·매뉴얼·회의록 정리</li><li>고객·거래처 DB: 연락처·이력·진행 상황</li><li>기존 엑셀·메일 데이터 옮겨오기</li></ul>
+    </div>
+    <div class="part-block">
+      <div class="part-step">02</div>
+      <div class="part-slot">PART 2 · 오후 1부</div>
+      <h3>회의·상담 녹음 →<br>텍스트 변환 → 업무 DB 자동 등록</h3>
+      <p>커넥터·MCP로 외부 파일을 연결합니다. 회의·상담 녹음을 Whisper로 텍스트화하고, 핵심 정보를 뽑아 DB에 자동 기록하는 파이프라인을 만듭니다.</p>
+      <ul class="part-points"><li>녹음 파일을 텍스트로 자동 전사</li><li>핵심 정보(결정·할 일·이슈) 추출</li><li>업무 DB에 자동 등록</li></ul>
+    </div>
+    <div class="part-block">
+      <div class="part-step">03</div>
+      <div class="part-slot">PART 3 · 오후 2부</div>
+      <h3>맞춤 문서 자동 생성 +<br>대상별 메일·메시지 발송</h3>
+      <p>Claude Cowork와 Loop process로, 조건을 선택하면 보고서·제안서가 바로 생성되고, 대상별 맞춤 메시지 발송까지 완료하는 시스템을 만듭니다.</p>
+      <ul class="part-points"><li>조건 → 보고서·제안서 자동 생성</li><li>'후속 필요', '미회신' 등 대상별 추출</li><li>맞춤 메일·메시지 발송 준비까지</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 타임라인 -->
+<section class="sec" id="cur">
+  <p class="eyebrow rv">하루의 흐름</p>
+  <h2 class="rv">오전에 DB를 구축하고,<br>오후엔 자동화를 완성합니다</h2>
+  <div class="tl rv" id="tl">
+    <div class="tl-track"></div>
+    <div class="tl-fill" id="tlfill"></div>
+    <div class="tl-item" data-p="0"><span class="tl-dot"></span><p class="tl-time">09:30</p><h3 class="tl-title">체크인 & 환경 세팅</h3><p class="tl-detail">클로드·옵시디언 세팅, 실습 자료 배포</p></div>
+    <div class="tl-item" data-p="16"><span class="tl-dot"></span><p class="tl-time">10:00</p><h3 class="tl-title">Part 1 — 업무 DB 구축</h3><p class="tl-detail">지식 DB와 고객·거래처 DB를 직접 만들어봅니다</p></div>
+    <div class="tl-item" data-p="38"><span class="tl-dot"></span><p class="tl-time">12:30</p><h3 class="tl-title">점심 식사</h3></div>
+    <div class="tl-item" data-p="52"><span class="tl-dot"></span><p class="tl-time">13:30</p><h3 class="tl-title">Part 2 — 회의·상담 녹음 자동 등록</h3><p class="tl-detail">녹음 → 텍스트 → 업무 DB 등록까지</p></div>
+    <div class="tl-item" data-p="74"><span class="tl-dot"></span><p class="tl-time">15:30</p><h3 class="tl-title">Part 3 — 문서·발송 자동화</h3><p class="tl-detail">맞춤 문서 생성과 대상별 메시지 발송</p></div>
+    <div class="tl-item" data-p="100"><span class="tl-dot"></span><p class="tl-time">17:30</p><h3 class="tl-title">Q&A & 내 업무 적용 상담</h3><p class="tl-detail">내일부터 현장에서 바로 쓸 수 있게</p></div>
+  </div>
+</section>
+
+<!-- 차별점 -->
+<section class="sec" id="diff">
+  <div style="position:absolute;width:260px;height:260px;border-radius:50%;background:#1d4e89;opacity:.2;filter:blur(60px);bottom:-40px;left:-40px;pointer-events:none"></div>
+  <p class="eyebrow rv">이 세미나가 다른 이유</p>
+  <h2 class="rv">듣고 잊는 강의가 아니라,<br>남는 시스템을 만듭니다</h2>
+  <div class="rv">
+    <div class="diff-card"><h3>코딩 경험이 없어도 됩니다</h3><p>프로그래밍이 아니라 도구 사용법을 배웁니다. 엑셀로 자료를 정리해봤다면 충분합니다.</p></div>
+    <div class="diff-card"><h3>내 노트북으로, 내 손으로</h3><p>보고 듣는 강의가 아닙니다. 하루 종일 직접 만들고, 만든 것을 그대로 가져갑니다.</p></div>
+    <div class="diff-card"><h3>소수 정예, 밀착 지원</h3><p>막히는 순간 바로 옆에서 도와드립니다. 정원 15명으로 제한해 한 명도 건너뛰지 않습니다.</p></div>
+    <div class="diff-card"><h3>세미나가 끝나면 시스템이 남습니다</h3><p>강의 자료가 아니라, 다음 날 출근해서 바로 쓰는 나만의 AI 업무 시스템을 들고 갑니다.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <p class="eyebrow rv">FAQ</p>
+  <h2 class="rv">자주 묻는 질문</h2>
+  <div class="rv">
+    <details><summary>컴퓨터를 잘 다루지 못하는데 따라갈 수 있나요?<span class="plus">+</span></summary><p>네. 엑셀로 자료나 명단을 정리해본 정도면 충분합니다. 모든 과정을 화면 그대로 따라 하며, 막히면 현장에서 바로 도와드립니다.</p></details>
+    <details><summary>옵시디언이 뭔가요? 유료인가요?<span class="plus">+</span></summary><p>옵시디언(Obsidian)은 무료 노트·데이터베이스 프로그램입니다. 모든 데이터가 내 컴퓨터에 파일로 저장되어, 업무 정보를 외부 서버에 올리지 않고 관리할 수 있습니다.</p></details>
+    <details><summary>회의·상담 녹음을 다뤄도 정보가 안전한가요?<span class="plus">+</span></summary><p>세미나 실습은 가상의 예시 녹음·데이터로 진행합니다. 등록은 본인 컴퓨터의 옵시디언에 저장되는 구조라, 실제 적용 시에도 민감 정보를 외부에 맡기지 않습니다.</p></details>
+    <details><summary>무엇을 준비해야 하나요?<span class="plus">+</span></summary><p>개인 노트북 한 대(Windows/Mac)와 Anthropic Claude 유료 계정이 필요합니다. Cowork 설치를 권장합니다.</p></details>
+    <details><summary>하루 만에 정말 다 만들 수 있나요?<span class="plus">+</span></summary><p>하루 전체를 실습으로 구성했기 때문에 가능합니다. 앞 파트에서 만든 결과물을 다음 파트에서 그대로 재료로 씁니다. 단, 완성도는 당일 진행 속도와 본인 환경에 따라 달라질 수 있습니다.</p></details>
+  </div>
+</section>
+
+<!-- 신청 -->
+<section class="sec" id="apply" style="position:relative">
+  <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:#c9a24b;opacity:.12;filter:blur(70px);top:-60px;left:50%;transform:translateX(-50%);pointer-events:none"></div>
+  <div style="position:relative;z-index:2">
+    <p class="eyebrow rv">신청 안내</p>
+    <h2 class="rv">내일의 업무가<br>달라지는 하루</h2>
+    <div class="apply-rows rv">
+      <div class="apply-row"><span class="apply-k">일시</span><span class="apply-v">2026년 7월 11일 (토)<br>09:30 – 18:00</span></div>
+      <div class="apply-row"><span class="apply-k">장소</span><span class="apply-v">개별 공지</span></div>
+      <div class="apply-row"><span class="apply-k">참가비</span><span class="apply-v">600,000원<br>(API $30 크레딧 제공)</span></div>
+      <div class="apply-row"><span class="apply-k">정원</span><span class="apply-v">선착순 15명<br>(마감 시 조기 종료)</span></div>
+      <div class="apply-row"><span class="apply-k">준비물</span><span class="apply-v">개인 노트북<br>Claude 유료 계정</span></div>
+    </div>
+    <div class="proc-box rv">
+      <p class="proc-title">📋 신청 절차 안내</p>
+      <ol class="proc-list">
+        <li><span>1.</span>아래 신청서를 작성하고 <strong style="color:#fff">제출</strong>하세요.</li>
+        <li><span>2.</span>제출 완료 후 <strong style="color:#e7c878">이벤터스 결제 페이지</strong>로 자동 이동합니다.</li>
+        <li><span>3.</span>결제까지 완료하셔야 신청이 확정됩니다.</li>
+      </ol>
+    </div>
+    <div class="jf-wrap rv">
+      <iframe class="jf" id="jotform" title="AI 원데이 자동화 세미나 사전 신청" src="https://form.jotform.com/261632446737058" height="1400" scrolling="no" allow="geolocation; microphone; camera; fullscreen; payment"></iframe>
+    </div>
+    <p class="jf-fallback rv">폼이 보이지 않으면 <a href="https://form.jotform.com/261632446737058" target="_blank" rel="noopener">여기서 새 탭으로 신청</a>하실 수 있습니다.</p>
+  </div>
+</section>
+
+<footer>© 2026 AI 원데이 자동화 세미나. All rights reserved.</footer>
+
+<script>
+(function(){
+try{
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+var stats=document.querySelector('.stats'),cdone=false;
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!cdone){cdone=true;document.querySelectorAll('.cnt').forEach(function(el){var t=+el.getAttribute('data-t'),v=0,st=Math.max(1,t/30);el.textContent='0';var iv=setInterval(function(){v+=st;if(v>=t){v=t;clearInterval(iv);}el.textContent=Math.round(v);},26);});}});},{threshold:.5});
+io2.observe(stats);
+
+var fill=document.getElementById('tlfill'),tl=document.getElementById('tl'),items=[].slice.call(tl.querySelectorAll('.tl-item'));
+function setTL(p){var H=tl.clientHeight-16;fill.style.height=(H*p/100)+'px';items.forEach(function(it){var ip=+it.getAttribute('data-p');it.classList.toggle('on',p>=ip);});}
+function onScrollTL(){var r=tl.getBoundingClientRect(),vh=window.innerHeight;var p=(vh*0.8-r.top)/(r.height*0.9)*100;setTL(Math.max(0,Math.min(100,p)));}
+window.addEventListener('scroll',onScrollTL,{passive:true});onScrollTL();
+
+var pr=document.getElementById('progress'),tb=document.getElementById('topbtn'),hdr=document.getElementById('hdr');
+function onScroll(){var st=window.pageYOffset,h=document.documentElement.scrollHeight-window.innerHeight;pr.style.width=(h>0?(st/h*100):0)+'%';tb.classList.toggle('show',st>400);hdr.classList.toggle('scrolled',st>60);}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+tb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+window.addEventListener('message',function(e){
+  if(typeof e.data==='string'&&e.data.indexOf('setHeight')===0){var h=parseInt(e.data.split(':')[1],10);if(h)document.getElementById('jotform').style.height=h+'px';}
+  if(e.data&&(e.data.action==='submission-completed'||(typeof e.data==='string'&&e.data.indexOf('thankYou')!==-1))){window.location.href='https://event-us.kr/eyey0325/event/128605';}
+});
+}catch(err){}
+})();
+</script>
+</body>
+</html>
